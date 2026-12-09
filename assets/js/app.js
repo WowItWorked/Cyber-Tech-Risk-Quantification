@@ -11,6 +11,8 @@
 
   /* ================= utilities ================= */
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Links to the site-wide Terms and Privacy pages, one level up at the domain root.
+  const LEGAL = `<nav class="legal" aria-label="Site policies"><a href="../terms.html" data-print="emergingtechrisk.com/terms.html">Terms</a><a href="../privacy.html" data-print="emergingtechrisk.com/privacy.html">Privacy</a></nav>`;
   const store = {
     get(k, d) { try { const v = localStorage.getItem("ctrq." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem("ctrq." + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
@@ -200,6 +202,7 @@
         </header>
         <div class="role-strip" style="background:${strip[0]};color:${strip[1]};border-color:${strip[2]}"><b>${role.name}</b><span>${role.strip}</span></div>
         <main id="main" class="content" tabindex="-1">${content}</main>
+        <footer class="app-foot">${LEGAL}</footer>
       </div>
     </div>`;
   }
@@ -318,7 +321,7 @@
         </div>
       </section>
 
-      <footer class="l-foot"><span>CTRQ · Cyber &amp; Technology Risk Quantification · design prototype</span><span>All data is simulated. No institution is named. People are referenced by function only.</span></footer>
+      <footer class="l-foot"><span>CTRQ · Cyber &amp; Technology Risk Quantification · design prototype</span><span>All data is simulated. No institution is named. People are referenced by function only.</span>${LEGAL}</footer>
     </div>`;
   }
 
